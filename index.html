@@ -69,7 +69,7 @@ textarea{width:100%;min-height:110px;padding:8px;border:1px solid #aab4c1;border
 @media(min-width:600px){main{padding:16px}.simwrap{grid-template-columns:1fr}}
 @media(min-width:880px){.simwrap{grid-template-columns:270px 1fr;align-items:start}.coach{position:sticky;top:60px}}
 @media(max-width:599px){.sap .f{grid-template-columns:1fr}h1{font-size:19px}}
-</style></head><body>
+</style><link rel="stylesheet" href="illustrated.css"><style>.tib-il-public{display:inline-flex;align-items:center;padding:6px 10px;font:600 13px system-ui;background:#fff;color:#742742;border:1px solid #b78094;border-radius:6px;text-decoration:none;white-space:nowrap;margin:3px}.tib-il-open[hidden]{display:none!important}</style></head><body>
 <header class="top"><b>TIB Advanced Controls Skills</b><small id="crumb">Choose your path</small><a class="jr" href="https://tib-job-readiness-prep.vercel.app/">Job Readiness</a><button id="homeBtn" onclick="go()">Home</button><button id="docBtn" onclick="docs()" style="display:none;margin-left:0">Guide</button><button id="dashBtn" onclick="dash()" style="display:none;margin-left:0">Instructor view</button><small id="syncW" style="display:none"><span id="sync"></span></small><button id="outBtn" onclick="signOut()" style="display:none;margin-left:0">Sign out</button></header>
 <main id="app"></main>
 <script>
@@ -1411,4 +1411,5 @@ async function boot(){
 }
 boot();
 
-</script></body></html>
+</script><script src="illustrated.js"></script><script>(function(){TIBIllustrated.attach({course:'advanced',title:'Advanced SAP Controls Skills',header:'.top',url:SB_URL,key:SB_KEY,available:()=>!!SES&&!!ME,getAuth:async()=>{if(!SES||!ME)return null;return {id:SES.user.id,token:await token(),staff:STAFF}}})})();(function(){var a=document.createElement('a');a.href='illustrated-overview.html';a.textContent='Illustrated edition';a.className='tib-il-public';document.querySelector('.top').appendChild(a)})();</script>
+</body></html>
