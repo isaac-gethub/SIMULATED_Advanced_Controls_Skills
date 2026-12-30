@@ -1367,7 +1367,7 @@ async function afterLogin(){
     const rm=await rest('advsim_progress?select=state&user_id=eq.'+SES.user.id);
     if(rm&&rm[0]&&rm[0].state)P=mergeState(L,rm[0].state);
     try{localStorage.setItem(PKEY,JSON.stringify(P))}catch(e){}
-    hdr(true);push();home();
+    hdr(true);push();home();if(GOTO&&UNITS.some(u=>u.id===GOTO)){view(GOTO,0);GOTO=null}
   }catch(e){setSes(null);loginScreen('Could not load your account: '+e.message)}
 }
 function signOut(){clearTimeout(PT);if(SES&&ME&&PT===null){}setSes(null);ME=null;STAFF=false;P={};PKEY='tibadv:v1';loginScreen()}
@@ -1402,6 +1402,7 @@ async function enrol(){
   catch(x){m.style.color='#b3261e';m.textContent=/409/.test(x.message)?'Already enrolled.':'Could not enrol ('+x.message+')'}
 }
 async function unenrol(e){if(!confirm('Remove '+e+' from the course list? This also removes access to other TIB apps that use this list.'))return;try{await rest('sapsim_enrollments?email=eq.'+encodeURIComponent(e),{method:'DELETE'});dash()}catch(x){alert('Could not remove: '+x.message)}}
+let GOTO=(/^#unit=([\w.]+)$/.exec(location.hash||'')||[])[1]||null;
 async function boot(){
   hdr(false);
   const hp=new URLSearchParams((location.hash||'').replace(/^#/,''));
